@@ -28,11 +28,8 @@ export const navItems: NavItem[] = [
   { id: 'objetivo', label: 'Objetivo' },
   { id: 'contexto', label: 'Contexto' },
   { id: 'problema', label: 'Riesgos' },
-  { id: 'solucion', label: 'Solucion' },
-  { id: 'arquitectura', label: 'Arquitectura' },
-  { id: 'implementacion', label: 'Implementacion' },
-  { id: 'operacion', label: 'Operacion' },
-  { id: 'roadmap', label: 'Roadmap' },
+  { id: 'solucion', label: 'VS POC' },
+  { id: 'comparativa', label: 'Comparativa' },
 ];
 
 export const currentContext: KeyValue[] = [
@@ -179,6 +176,47 @@ export const limitationRows: TableRow[] = [
   { left: 'Variables en contenedor', right: 'Cambios no se reflejan en caliente; requieren reinicio o redeploy.' },
 ];
 
+export const infisicalObjective: KeyValue[] = [
+  { label: 'Categoria', value: 'Secret Manager orientado a Developer Experience' },
+  { label: 'Enfoque', value: 'Onboarding rapido, UI clara y runtime injection simple' },
+  { label: 'Target POC', value: 'Docker Swarm, Spring Boot, Java y servicios con Docker Secrets' },
+  { label: 'Diferencia clave', value: 'Menor complejidad operacional frente a plataformas security-first' },
+];
+
+export const infisicalSwarmBootstrap: KeyValue[] = [
+  { label: 'INFISICAL_API_URL', value: 'Endpoint publicado por HAProxy' },
+  { label: 'INFISICAL_TOKEN', value: 'Credencial minima de Machine Identity' },
+  { label: 'INFISICAL_PROJECT_ID', value: 'Proyecto centralizado de secretos' },
+  { label: 'INFISICAL_ENV', value: 'Ambiente dev, qa o prod' },
+  { label: 'INFISICAL_SECRET_PATH', value: 'Path por aplicacion o dominio' },
+];
+
+export const infisicalIdentityRows: TableRow[] = [
+  { left: 'Proyecto', right: 'Agrupa secretos por dominio tecnico o producto.' },
+  { left: 'Environment', right: 'Separa dev, qa, staging y produccion.' },
+  { left: 'Secret Path', right: 'Permite aislar secretos por servicio o bounded context.' },
+  { left: 'Machine Identity', right: 'Identidad tecnica usada por el contenedor para leer secretos.' },
+  { left: 'Token', right: 'Credencial bootstrap guardada como Docker Secret minimo.' },
+];
+
+export const infisicalSecurity: KeyValue[] = [
+  { label: 'Bootstrap', value: 'Docker Secret minimo' },
+  { label: 'Secretos reales', value: 'Centralizados en Infisical' },
+  { label: 'Runtime', value: 'infisical run' },
+  { label: 'Permisos', value: 'Read por proyecto/path' },
+  { label: 'Entornos', value: 'Separacion formal' },
+  { label: 'Rotacion', value: 'Requiere redeploy del servicio' },
+  { label: 'Auditoria', value: 'Dependiente de plan/capacidades' },
+  { label: 'Modelo', value: 'Muy practico para equipos DevOps' },
+];
+
+export const infisicalAdvantages: TableRow[] = [
+  { left: 'Time to value', right: 'La integracion inicial es rapida y requiere pocos conceptos nuevos para el equipo.' },
+  { left: 'Developer Experience', right: 'UI clara, CLI directa y flujo natural para administrar secretos por ambiente.' },
+  { left: 'Docker Swarm', right: 'Encaja bien con el modelo bootstrap y runtime injection usando infisical run.' },
+  { left: 'Operacion', right: 'Menor carga conceptual que Vault para una primera adopcion self-hosted.' },
+];
+
 export const bootstrapSecret = `INFISICAL_API_URL=http://192.168.20.30:8181
 INFISICAL_TOKEN=eyJhbGciOi...
 INFISICAL_PROJECT_ID=xxxxxxxxxxxxxxxx
@@ -204,3 +242,144 @@ export const serviceUpdateCommand = `docker service update --force nombre_servic
 
 # O redeploy controlado:
 docker stack deploy -c stack.yml nombre_stack`;
+
+export const vaultObjective: KeyValue[] = [
+  { label: 'Categoria', value: 'Secrets Management + Identity + Security Automation' },
+  { label: 'Enfoque', value: 'Gobierno enterprise, control granular y automatizacion de seguridad' },
+  { label: 'Target POC', value: 'Docker Swarm, Spring Boot 2.6, Java 11 y MySQL' },
+  { label: 'Diferencia clave', value: 'Vault es plataforma de seguridad; Infisical prioriza Developer Experience' },
+];
+
+export const vaultImplementation: KeyValue[] = [
+  { label: 'Sistema operativo', value: 'Ubuntu Server' },
+  { label: 'Distribucion', value: 'Vault OSS' },
+  { label: 'Storage', value: 'Integrated Raft Storage' },
+  { label: 'Publicacion', value: 'HAProxy reverse proxy con TLS' },
+  { label: 'Secrets engine', value: 'KV v2' },
+  { label: 'Auth', value: 'AppRole por servicio' },
+  { label: 'Runtime', value: 'Wrapper de arranque dentro del contenedor' },
+  { label: 'Aplicacion', value: 'Spring Boot 2.6, Java 11 y MySQL' },
+];
+
+export const vaultComponents: TableRow[] = [
+  { left: 'HAProxy', right: 'Termina TLS en 443 y publica Vault hacia redes internas o VPN.' },
+  { left: 'Vault Cluster', right: 'Expone API REST, UI en /ui y servicios internos sobre HTTP controlado.' },
+  { left: 'Raft Storage', right: 'Storage integrado para persistencia y coordinacion del cluster Vault.' },
+  { left: 'KV v2', right: 'Motor de secretos versionado usado para paths por ambiente y servicio.' },
+  { left: 'Policies', right: 'Definen lectura minima por path, ambiente y aplicacion.' },
+  { left: 'AppRole', right: 'Autenticacion machine-to-machine para servicios Docker Swarm.' },
+  { left: 'Docker Swarm', right: 'Mantiene solo bootstrap Vault como Docker Secret externo.' },
+  { left: 'Spring Boot', right: 'Recibe variables exportadas en memoria antes de iniciar la JVM.' },
+];
+
+export const vaultSwarmBootstrap: KeyValue[] = [
+  { label: 'VAULT_ADDR', value: 'URL publicada por HAProxy' },
+  { label: 'VAULT_ROLE_ID', value: 'Identificador publico del AppRole' },
+  { label: 'VAULT_SECRET_ID', value: 'Credencial privada de bootstrap' },
+  { label: 'VAULT_SECRET_PATH', value: 'Path KV v2 por ambiente/servicio' },
+];
+
+export const vaultAppRoleRows: TableRow[] = [
+  { left: 'Policy', right: 'Define permisos minimos de lectura sobre paths especificos.' },
+  { left: 'AppRole', right: 'Representa la identidad tecnica de una aplicacion o servicio.' },
+  { left: 'Role ID', right: 'Identificador publico asociado al AppRole.' },
+  { left: 'Secret ID', right: 'Credencial privada que permite solicitar un token temporal.' },
+  { left: 'Token', right: 'Acceso temporal emitido por Vault despues del login AppRole.' },
+];
+
+export const vaultSecurity: KeyValue[] = [
+  { label: 'Tokens', value: 'Temporales y revocables' },
+  { label: 'Policies', value: 'Granulares por path' },
+  { label: 'Auditoria', value: 'Avanzada y centralizable' },
+  { label: 'Revocacion', value: 'Inmediata por token/lease' },
+  { label: 'Ambientes', value: 'Separacion por prefijos' },
+  { label: 'Servicios', value: 'Identidad dedicada' },
+  { label: 'Dynamic secrets', value: 'Fortaleza nativa de Vault' },
+  { label: 'Modelo', value: 'Enterprise-ready' },
+];
+
+export const vaultComplexityRows: TableRow[] = [
+  { left: 'AppRole', right: 'Requiere entender Role ID, Secret ID, token TTL, renovacion y revocacion.' },
+  { left: 'Policies', right: 'El modelo es poderoso, pero exige diseno fino de permisos y paths.' },
+  { left: 'KV v2', right: 'La API agrega /data y /metadata; es comun equivocarse en paths durante la integracion.' },
+  { left: 'TLS + HAProxy', right: 'La publicacion segura depende de configurar proxy, certificados y health checks.' },
+  { left: 'Runtime injection', right: 'Vault no posee integracion nativa simple con Docker Swarm equivalente a infisical run.' },
+  { left: 'Operacion', right: 'Raft, unseal, backups, upgrades y auditoria elevan la responsabilidad operacional.' },
+];
+
+export const vaultFindings: TableRow[] = [
+  { left: 'Escaping shell', right: 'Los valores con espacios, saltos o caracteres especiales pueden romper export dinamico si se usa parsing fragil.' },
+  { left: 'eval/export', right: 'Usar eval para transformar JSON en variables aumenta riesgo de inyeccion y errores silenciosos.' },
+  { left: 'JDBC URLs', right: 'Caracteres como &, ?, = y ; requieren quoting estricto para no truncar parametros de conexion.' },
+  { left: 'Parsing seguro', right: 'La POC necesita jq/base64 o un parser controlado; concatenar strings no es aceptable para produccion.' },
+  { left: 'Variables runtime', right: 'El wrapper debe fallar rapido si faltan claves criticas y evitar imprimir secretos en logs.' },
+];
+
+export const vaultAdvantages: TableRow[] = [
+  { left: 'Control enterprise', right: 'Policies, auth methods, auditoria y revocacion ofrecen un modelo de seguridad muy robusto.' },
+  { left: 'Dynamic secrets', right: 'Vault destaca cuando se requieren credenciales efimeras para bases de datos, cloud o PKI.' },
+  { left: 'Multi-plataforma', right: 'El mismo backend puede servir Swarm, Kubernetes, VMs, CI/CD y servicios legacy.' },
+  { left: 'Identidad avanzada', right: 'AppRole, Kubernetes Auth, LDAP/OIDC, certificados y tokens permiten disenos maduros.' },
+];
+
+export const vaultLimitations: TableRow[] = [
+  { left: 'Time to value', right: 'La primera integracion tarda mas que Infisical por conceptos, policies y wrapper custom.' },
+  { left: 'Swarm', right: 'No hay una experiencia simple y directa equivalente a infisical run para Docker Swarm.' },
+  { left: 'Operacion', right: 'Raft, unseal, backups, TLS, auditoria y upgrades requieren ownership claro.' },
+  { left: 'DX', right: 'La UI es correcta, pero el flujo se siente mas orientado a plataforma que a equipos de desarrollo.' },
+];
+
+export const vaultBootstrapSecret = `VAULT_ADDR=https://vault.interno.local
+VAULT_ROLE_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+VAULT_SECRET_ID=yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy
+VAULT_SECRET_PATH=kv/data/dev/vimeoinversiones`;
+
+export const vaultRuntimeScript = `#!/bin/sh
+set -eu
+
+. ./set_env_secrets.sh
+
+VAULT_TOKEN="$(curl -sS --request POST \\
+  --data "{\\"role_id\\":\\"$VAULT_ROLE_ID\\",\\"secret_id\\":\\"$VAULT_SECRET_ID\\"}" \\
+  "$VAULT_ADDR/v1/auth/approle/login" | jq -r '.auth.client_token')"
+
+curl -sS \\
+  --header "X-Vault-Token: $VAULT_TOKEN" \\
+  "$VAULT_ADDR/v1/$VAULT_SECRET_PATH" \\
+  | jq -r '.data.data | to_entries[] | @sh "export \\(.key)=\\(.value)"' > /tmp/runtime-secrets.sh
+
+. /tmp/runtime-secrets.sh
+rm -f /tmp/runtime-secrets.sh
+
+exec java $JAVA_OPTS -Djava.security.egd=file:/dev/./urandom -jar /tipocambioapi.jar`;
+
+export const comparisonRows: TableRow[] = [
+  { left: 'Facilidad inicial', right: 'Infisical: Muy alta', note: 'Vault: Media/Alta' },
+  { left: 'UI amigable', right: 'Infisical: Excelente', note: 'Vault: Buena' },
+  { left: 'Integracion Swarm', right: 'Infisical: Muy simple', note: 'Vault: Manual/custom' },
+  { left: 'Runtime injection', right: 'Infisical: Nativa CLI', note: 'Vault: Requiere wrapper' },
+  { left: 'Policies avanzadas', right: 'Infisical: Limitadas', note: 'Vault: Muy avanzadas' },
+  { left: 'Dynamic secrets', right: 'Infisical: Limitado', note: 'Vault: Excelente' },
+  { left: 'AppRole/Auth methods', right: 'Infisical: Basico', note: 'Vault: Muy robusto' },
+  { left: 'Enterprise Security', right: 'Infisical: Media', note: 'Vault: Muy alta' },
+  { left: 'Curva aprendizaje', right: 'Infisical: Baja', note: 'Vault: Alta' },
+  { left: 'Kubernetes', right: 'Infisical: Bueno', note: 'Vault: Excelente' },
+  { left: 'Gobierno enterprise', right: 'Infisical: Medio', note: 'Vault: Excelente' },
+  { left: 'Time to value', right: 'Infisical: Muy rapido', note: 'Vault: Medio' },
+  { left: 'Flexibilidad', right: 'Infisical: Media', note: 'Vault: Muy alta' },
+];
+
+export const decisionRows: TableRow[] = [
+  {
+    left: 'Conviene Infisical',
+    right: 'Cuando el objetivo principal es onboarding rapido, buena DX, UI clara y uso practico con Docker Swarm sin construir wrappers complejos.',
+  },
+  {
+    left: 'Conviene Vault',
+    right: 'Cuando la prioridad es gobierno enterprise, autenticacion avanzada, dynamic secrets, auditoria fuerte y soporte multi-plataforma.',
+  },
+  {
+    left: 'Tradeoff real',
+    right: 'Infisical reduce friccion operativa; Vault eleva control y cobertura de seguridad, pero exige mayor madurez operacional.',
+  },
+];

@@ -43,6 +43,11 @@ button {
   font: inherit;
 }
 
+button:focus-visible {
+  outline: 3px solid rgba(37, 99, 169, 0.38);
+  outline-offset: 3px;
+}
+
 .app-shell {
   min-height: 100vh;
   background:
@@ -69,6 +74,7 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 12px;
   min-width: 208px;
 }
@@ -103,7 +109,10 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
+  flex: 1 1 auto;
   gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
   padding: 8px;
   border: 1px solid rgba(217, 222, 213, 0.85);
   border-radius: 16px;
@@ -113,10 +122,10 @@ button {
 
 .nav-links a {
   min-height: 36px;
-  padding: 9px 12px;
+  padding: 9px 10px;
   border-radius: 10px;
   color: #334155;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -320,6 +329,29 @@ section {
   box-shadow: 0 16px 46px rgba(24, 33, 43, 0.07);
 }
 
+.poc-detail,
+.comparison-section {
+  background:
+    linear-gradient(135deg, rgba(37, 99, 169, 0.08), transparent 34%),
+    rgba(251, 252, 248, 0.97);
+}
+
+.infisical-detail {
+  border-color: rgba(15, 118, 110, 0.26);
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.15), transparent 32%),
+    linear-gradient(315deg, rgba(212, 134, 40, 0.08), transparent 38%),
+    rgba(248, 253, 249, 0.98);
+}
+
+.vault-detail {
+  border-color: rgba(37, 99, 169, 0.28);
+  background:
+    linear-gradient(135deg, rgba(37, 99, 169, 0.14), transparent 32%),
+    linear-gradient(315deg, rgba(96, 72, 168, 0.1), transparent 40%),
+    rgba(247, 250, 253, 0.98);
+}
+
 .section-intro {
   max-width: 860px;
   margin-bottom: 28px;
@@ -409,13 +441,16 @@ section {
 .ops-card h3,
 .risk-panel h3,
 .timeline-item h3,
-.identity-panel h3 {
+.identity-panel h3,
+.poc-subsection h3,
+.vault-subsection h3 {
   margin: 0;
   font-size: 1.25rem;
   letter-spacing: 0;
 }
 
 .flow-card ol,
+.flow-card ul,
 .ops-card ul,
 .timeline-item ul,
 .before-after ul {
@@ -509,6 +544,175 @@ tr:last-child td {
   line-height: 1.14;
 }
 
+.battle-arena {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  padding: 18px;
+  border: 1px solid rgba(217, 222, 213, 0.95);
+  border-radius: 24px;
+  background:
+    linear-gradient(90deg, rgba(15, 118, 110, 0.08), transparent 38%, rgba(37, 99, 169, 0.08)),
+    #ffffff;
+}
+
+.fighter-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--ink);
+  background: #ffffff;
+  box-shadow: 0 18px 42px rgba(24, 33, 43, 0.08);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.fighter-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 52px rgba(24, 33, 43, 0.13);
+}
+
+.fighter-card.is-selected {
+  border-color: rgba(15, 118, 110, 0.62);
+  box-shadow: 0 24px 56px rgba(15, 118, 110, 0.18);
+}
+
+.vault-fighter.is-selected {
+  border-color: rgba(37, 99, 169, 0.62);
+  box-shadow: 0 24px 56px rgba(37, 99, 169, 0.18);
+}
+
+.fighter-tag {
+  width: fit-content;
+  margin-bottom: 18px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--green);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.vault-fighter .fighter-tag {
+  background: var(--blue);
+}
+
+.fighter-card strong {
+  display: block;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 0.95;
+}
+
+.fighter-card small {
+  display: block;
+  margin-top: 14px;
+  color: #475467;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.fighter-card ul {
+  margin: auto 0 0;
+  padding-left: 22px;
+  color: #475467;
+  line-height: 1.68;
+}
+
+.versus-badge {
+  align-self: center;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 4px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #17212b;
+  box-shadow: 0 18px 40px rgba(24, 33, 43, 0.24);
+  font-size: 1.35rem;
+  font-weight: 950;
+}
+
+.selection-status {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px dashed rgba(15, 118, 110, 0.42);
+  border-radius: 16px;
+  color: #475467;
+  background: #f9faf7;
+  line-height: 1.6;
+}
+
+.selection-status strong {
+  color: var(--ink);
+}
+
+.poc-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  max-width: 980px;
+  margin-bottom: 24px;
+}
+
+.poc-logo {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border-radius: 18px;
+  color: #ffffff;
+  background: var(--green);
+  box-shadow: 0 18px 38px rgba(15, 118, 110, 0.22);
+  font-size: 2rem;
+  font-weight: 950;
+}
+
+.vault-detail .poc-logo {
+  background: var(--blue);
+  box-shadow: 0 18px 38px rgba(37, 99, 169, 0.22);
+}
+
+.poc-header h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  line-height: 1.08;
+}
+
+.poc-header p:not(.eyebrow) {
+  margin: 14px 0 0;
+  color: #475467;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.poc-subsection {
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(217, 222, 213, 0.82);
+}
+
+.infisical-detail .poc-subsection {
+  border-top-color: rgba(15, 118, 110, 0.18);
+}
+
+.vault-detail .poc-subsection {
+  border-top-color: rgba(37, 99, 169, 0.18);
+}
+
 .architecture-map {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -561,6 +765,18 @@ tr:last-child td {
 
 .swarm {
   background: #273447;
+}
+
+.vault-node {
+  background: #122822;
+}
+
+.raft {
+  background: var(--violet);
+}
+
+.policy {
+  background: var(--amber);
 }
 
 .code-grid {
@@ -703,6 +919,89 @@ code {
   line-height: 1.48;
 }
 
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -8px 0 22px;
+}
+
+.badge-row span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid rgba(15, 118, 110, 0.26);
+  border-radius: 999px;
+  color: #0b4f49;
+  background: #eef8f4;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.vault-subsection {
+  margin-top: 26px;
+}
+
+.poc-subsection > p,
+.vault-subsection > p,
+.card-copy {
+  margin: 12px 0 18px;
+  color: #475467;
+  line-height: 1.7;
+}
+
+.poc-detail .table-wrap + .table-wrap,
+.poc-detail .split-panel + .ops-grid,
+.poc-detail .split-panel + .timeline,
+.poc-detail .split-panel + .code-card,
+.poc-detail .code-grid + .identity-panel,
+.poc-detail .architecture-map + .table-wrap {
+  margin-top: 22px;
+}
+
+.poc-detail .timeline,
+.poc-detail .risk-panel {
+  margin-top: 22px;
+}
+
+.vault-map {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.technical-callout {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid rgba(212, 134, 40, 0.4);
+  border-radius: 18px;
+  background: #fff7e8;
+}
+
+.technical-callout strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.technical-callout span {
+  color: #475467;
+  line-height: 1.65;
+}
+
+.vault-code {
+  margin-top: 22px;
+}
+
+.table-spacer {
+  height: 18px;
+}
+
+.vault-choice {
+  border-color: rgba(37, 99, 169, 0.38);
+  background: #eef5fb;
+}
+
 .closing-section {
   margin-bottom: 44px;
   color: #ffffff;
@@ -736,6 +1035,7 @@ code {
   }
 
   .architecture-map,
+  .vault-map,
   .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -787,13 +1087,24 @@ code {
 
   .split-panel,
   .before-after,
+  .battle-arena,
   .code-grid,
   .ops-grid {
     grid-template-columns: 1fr;
   }
 
+  .versus-badge {
+    justify-self: center;
+    width: 64px;
+    height: 64px;
+  }
+
   .code-card.wide {
     grid-column: auto;
+  }
+
+  .poc-header {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -818,12 +1129,14 @@ code {
   .kv-grid.compact,
   .identity-panel,
   .architecture-map,
+  .vault-map,
   .timeline,
   .risk-grid {
     grid-template-columns: 1fr;
   }
 
   .arch-node,
+  .fighter-card,
   .timeline-item,
   .before-after article {
     min-height: auto;
