@@ -263,8 +263,7 @@ export const vaultImplementation: KeyValue[] = [
 
 export const vaultComponents: TableRow[] = [
   { left: 'HAProxy', right: 'Termina TLS en 443 y publica Vault hacia redes internas o VPN.' },
-  { left: 'Vault Cluster', right: 'Expone API REST, UI en /ui y servicios internos sobre HTTP controlado.' },
-  { left: 'Raft Storage', right: 'Storage integrado para persistencia y coordinacion del cluster Vault.' },
+  { left: 'Vault Server / Stack Vault', right: 'Servidor Ubuntu con Vault OSS, API REST, UI /ui, Raft Storage, KV v2, policies y AppRole.' },
   { left: 'KV v2', right: 'Motor de secretos versionado usado para paths por ambiente y servicio.' },
   { left: 'Policies', right: 'Definen lectura minima por path, ambiente y aplicacion.' },
   { left: 'AppRole', right: 'Autenticacion machine-to-machine para servicios Docker Swarm.' },

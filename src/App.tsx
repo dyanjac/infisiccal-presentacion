@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import nuevoActualImage from './image/nuevo-actual.png';
+import nuevoFlujoImage from './image/nuevo-flujo.png';
 import {
   bootstrapSecret,
   components,
@@ -42,6 +44,10 @@ function App() {
   const [selectedPoc, setSelectedPoc] = useState<'infisical' | 'vault' | null>(null);
 
   const closeMenu = () => setMenuOpen(false);
+  const switchComparedPoc = () => {
+    const nextPoc = selectedPoc === 'infisical' ? 'vault' : 'infisical';
+    setSelectedPoc(nextPoc);
+  };
 
   return (
     <div className="app-shell">
@@ -79,7 +85,7 @@ function App() {
         <section className="hero-section section-offset" id="objetivo">
           <div className="hero-copy">
             <p className="eyebrow">Documento tecnico · Comparativa de POC</p>
-            <h1>Infisical vs Vault para gestion enterprise de secretos en Docker Swarm</h1>
+            <h1>Infisical vs Vault, gestion de secretos con Docker Swarm</h1>
             <p className="hero-lead">
               Evaluacion tecnica de dos pruebas de concepto self-hosted para reemplazar secretos
               reales distribuidos por un modelo bootstrap. Docker Secrets conserva solo credenciales
@@ -121,6 +127,23 @@ function App() {
             body="Los servicios Java siguen usando stack.yml, Docker Secrets externos, /run/secrets y scripts de arranque. La propuesta aprovecha ese canal, pero cambia que se guarda dentro del secret."
           />
           <KeyValueGrid items={currentContext} />
+
+          <div className="context-image-section" aria-label="Diagramas del flujo actual y nuevo flujo">
+            <article className="context-image-card">
+              <div>
+                <p className="eyebrow">Estado actual</p>
+                <h3>Flujo con secretos concentrados en Docker Swarm</h3>
+              </div>
+              <img src={nuevoActualImage} alt="Diagrama del flujo actual con secretos gestionados en Docker Swarm" />
+            </article>
+            <article className="context-image-card">
+              <div>
+                <p className="eyebrow">Nuevo flujo</p>
+                <h3>Modelo bootstrap con secretos gestionados por plataforma centralizada</h3>
+              </div>
+              <img src={nuevoFlujoImage} alt="Diagrama del nuevo flujo con bootstrap y gestion centralizada de secretos" />
+            </article>
+          </div>
 
           <div className="split-panel">
             <Flow title="Flujo actual" items={['Operador crea global-secrets', 'docker secret create', '/run/secrets/global-secrets', 'set_env_secrets.sh exporta variables', 'Java arranca con secretos reales']} />
@@ -217,9 +240,12 @@ function App() {
               />
               <div className="architecture-map" aria-label="Mapa de arquitectura Infisical">
                 <div className="arch-node proxy">HAProxy<br /><small>8181 / 443</small></div>
-                <div className="arch-node app">Infisical App<br /><small>8080 interno</small></div>
-                <div className="arch-node db">PostgreSQL<br /><small>5432 privado</small></div>
-                <div className="arch-node cache">Redis<br /><small>6379 privado</small></div>
+                <div className="new-component-group" aria-label="Componentes nuevos para Infisical">
+                  <span className="new-component-label">Nuevos componentes</span>
+                  <div className="arch-node app">Infisical App<br /><small>8080 interno</small></div>
+                  <div className="arch-node db">PostgreSQL<br /><small>5432 privado</small></div>
+                  <div className="arch-node cache">Redis<br /><small>6379 privado</small></div>
+                </div>
                 <div className="arch-node swarm">Docker Swarm<br /><small>11 nodos + VPN</small></div>
               </div>
               <DataTable rows={components} leftTitle="Componente" rightTitle="Funcion" />
@@ -421,9 +447,10 @@ function App() {
               />
               <div className="architecture-map vault-map" aria-label="Arquitectura Vault">
                 <div className="arch-node proxy">HAProxy<br /><small>443 / TLS</small></div>
-                <div className="arch-node vault-node">Vault Cluster<br /><small>HTTP interno + /ui</small></div>
-                <div className="arch-node raft">Raft Storage<br /><small>Persistencia integrada</small></div>
-                <div className="arch-node policy">Policies · AppRole<br /><small>Tokens temporales</small></div>
+                <div className="new-component-group vault-new-component" aria-label="Componente nuevo para Vault">
+                  <span className="new-component-label">Nuevo componente</span>
+                  <div className="arch-node vault-node">Vault Server<br /><small>Vault OSS · /ui · Raft · KV v2 · Policies · AppRole</small></div>
+                </div>
                 <div className="arch-node swarm">Docker Swarm<br /><small>Bootstrap secret</small></div>
                 <div className="arch-node app">Spring Boot<br /><small>Variables al iniciar</small></div>
               </div>
@@ -568,6 +595,18 @@ function App() {
           </p>
         </section>
       </main>
+
+      {selectedPoc ? (
+        <button
+          className={selectedPoc === 'infisical' ? 'compare-switch vault-target' : 'compare-switch infisical-target'}
+          type="button"
+          onClick={switchComparedPoc}
+          aria-label={`Cambiar contenido comparado a ${selectedPoc === 'infisical' ? 'Vault' : 'Infisical'}`}
+        >
+          <span>Cambiar a</span>
+          <strong>{selectedPoc === 'infisical' ? 'Vault' : 'Infisical'}</strong>
+        </button>
+      ) : null}
     </div>
   );
 }
